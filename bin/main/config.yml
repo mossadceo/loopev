@@ -1,0 +1,11 @@
+messages:
+  prefix: '<gray>[<aqua>WorldLooper</aqua>]</gray> '
+  player-only: '<red>Only players can use this command.</red>'
+  no-permission: '<red>You do not have permission to use this command.</red>'
+  usage: '<red>Usage: /loop <x1> <z1> <x2> <z2></red>'
+  invalid-number: '<red>Coordinates must be valid numbers.</red>'
+  invalid-border: '<red>The border must have different X and Z corners.</red>'
+  border-set: '<green>Loop border set for <world>: <gray><min_x>, <min_z> -> <max_x>, <max_z></gray></green>'
+  no-safe-location: '<red>No safe location was found at the loop destination.</red>'
+
+worlds: {}

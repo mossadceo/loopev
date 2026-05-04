@@ -1,0 +1,17 @@
+name: WorldLooper
+version: ${version}
+main: me.mossadceo.worldlooper.WorldLooperPlugin
+api-version: '1.21'
+author: mossadceo
+description: Loops configured world borders.
+
+commands:
+  loop:
+    description: Set the rectangular loop border for the current world.
+    usage: /loop <x1> <z1> <x2> <z2>
+    permission: worldlooper.admin
+
+permissions:
+  worldlooper.admin:
+    description: Allows setting loop borders.
+    default: op
