@@ -8,13 +8,17 @@ import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
-public final class LoopCommand implements CommandExecutor {
+public final class LoopCommand implements CommandExecutor, TabCompleter {
 
     private final JavaPlugin plugin;
     private final BorderService borderService;
@@ -39,6 +43,16 @@ public final class LoopCommand implements CommandExecutor {
 
         if (!player.hasPermission("worldlooper.admin")) {
             player.sendMessage(message("no-permission"));
+            return true;
+        }
+
+        if (args.length == 1 && args[0].equalsIgnoreCase("remove")) {
+            removeBorder(player);
+            return true;
+        }
+
+        if (args.length == 1 && args[0].equalsIgnoreCase("info")) {
+            sendBorderInfo(player);
             return true;
         }
 
@@ -78,6 +92,56 @@ public final class LoopCommand implements CommandExecutor {
                 Placeholder.unparsed("max_z", format(border.maxZ()))
         ));
         return true;
+    }
+
+    @Override
+    public @Nullable List<String> onTabComplete(
+            @NotNull CommandSender sender,
+            @NotNull Command command,
+            @NotNull String label,
+            String @NotNull [] args
+    ) {
+        if (args.length != 1) {
+            return List.of();
+        }
+
+        List<String> completions = new ArrayList<>();
+        addIfStartsWith(completions, "remove", args[0]);
+        addIfStartsWith(completions, "info", args[0]);
+        return completions;
+    }
+
+    private void removeBorder(Player player) {
+        World world = player.getWorld();
+        if (!borderService.removeBorder(world)) {
+            player.sendMessage(message("loop-not-set", Placeholder.unparsed("world", world.getName())));
+            return;
+        }
+
+        player.sendMessage(message("loop-removed", Placeholder.unparsed("world", world.getName())));
+    }
+
+    private void sendBorderInfo(Player player) {
+        World world = player.getWorld();
+        BorderService.LoopBorder border = borderService.getBorder(world);
+        if (border == null) {
+            player.sendMessage(message("loop-not-set", Placeholder.unparsed("world", world.getName())));
+            return;
+        }
+
+        player.sendMessage(message("border-info",
+                Placeholder.unparsed("world", world.getName()),
+                Placeholder.unparsed("min_x", format(border.minX())),
+                Placeholder.unparsed("min_z", format(border.minZ())),
+                Placeholder.unparsed("max_x", format(border.maxX())),
+                Placeholder.unparsed("max_z", format(border.maxZ()))
+        ));
+    }
+
+    private void addIfStartsWith(List<String> completions, String value, String input) {
+        if (value.regionMatches(true, 0, input, 0, input.length())) {
+            completions.add(value);
+        }
     }
 
     private String format(double value) {

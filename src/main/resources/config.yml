@@ -2,10 +2,17 @@ messages:
   prefix: '<gray>[<aqua>WorldLooper</aqua>]</gray> '
   player-only: '<red>Only players can use this command.</red>'
   no-permission: '<red>You do not have permission to use this command.</red>'
-  usage: '<red>Usage: /loop <x1> <z1> <x2> <z2></red>'
+  usage: '<red>Usage: /loop <x1> <z1> <x2> <z2> | /loop remove | /loop info</red>'
   invalid-number: '<red>Coordinates must be valid numbers.</red>'
   invalid-border: '<red>The border must have different X and Z corners.</red>'
   border-set: '<green>Loop border set for <world>: <gray><min_x>, <min_z> -> <max_x>, <max_z></gray></green>'
+  border-info: '<green>Граница loop для <world>: <gray><min_x>, <min_z> -> <max_x>, <max_z></gray></green>'
+  loop-removed: '<green>Граница loop для мира <world> удалена.</green>'
+  loop-not-set: '<red>Для мира <world> граница loop не настроена.</red>'
+  unsafe-destination: '<red>Не удалось найти безопасное место для телепортации.</red>'
   no-safe-location: '<red>No safe location was found at the loop destination.</red>'
+
+inward-offset: 0.5
+teleport-cooldown-ms: 500
 
 worlds: {}

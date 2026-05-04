@@ -16,10 +16,12 @@ public final class WorldLooperPlugin extends JavaPlugin {
 
         PluginCommand loopCommand = getCommand("loop");
         if (loopCommand != null) {
-            loopCommand.setExecutor(new LoopCommand(this, borderService));
+            LoopCommand command = new LoopCommand(this, borderService);
+            loopCommand.setExecutor(command);
+            loopCommand.setTabCompleter(command);
         }
 
-        getServer().getPluginManager().registerEvents(new PlayerMoveListener(this, borderService), this);
+        getServer().getPluginManager().registerEvents(new PlayerMoveListener(borderService), this);
         getLogger().info("WorldLooper has been enabled.");
     }
 
